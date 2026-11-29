@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "NPC-Q 插件索引",
+    "en": "NPC-Q Plugin Index"
+  },
+  "description": {
+    "zh": "NPC-Q 维护的 DeepSeek Harness 插件索引。",
+    "en": "DeepSeek Harness plugin index maintained by NPC-Q."
+  },
+  "metadata": {
+    "categories": {
+      "tools": {
+        "title": { "zh": "工具", "en": "Tools" }
+      }
+    },
+    "labels": {
+      "balance": {
+        "title": { "zh": "余额", "en": "Balance" }
+      },
+      "pricing": {
+        "title": { "zh": "计价时段", "en": "Pricing hours" }
+      }
+    },
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-balance-hours",
+      "title": {
+        "zh": "余额与计价时段",
+        "en": "Balance & Pricing Hours"
+      },
+      "description": {
+        "zh": "在侧边栏底部常驻显示 DeepSeek 账户余额，并用一条 24 小时时间条标出当天的高峰与空闲计价时段，圆环指示当前时刻；颜色、字体均可自定义。",
+        "en": "Keeps the DeepSeek account balance in the sidebar foot with a 24-hour bar of today's peak and idle pricing periods, a marker for the current minute, and in-place customization."
+      },
+      "icon": "https://raw.githubusercontent.com/NPC-Q/dsh-balance-hours/main/icon.svg",
+      "author": "NPC-Q",
+      "homepage": "https://github.com/NPC-Q/dsh-balance-hours",
+      "repository": {
+        "url": "https://github.com/NPC-Q/dsh-balance-hours"
+      },
+      "metadata": {
+        "category": "tools",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "balance",
+          "pricing"
+        ],
+        "labels": ["balance", "pricing"],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.5",
+          "publishTimestamp": 1795967374,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/NPC-Q/dsh-balance-hours",
+            "commit": "f2b17a8d8e4bfd5de20e65f1274906d0262e3606"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-0 <0.3.0-0"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -57,6 +57,12 @@
 
 DSH 的「插件 → 添加插件」接受**包名、GitHub 仓库地址或本地目录**，所以不需要手动放文件、也不用敲命令。
 
+习惯命令行的，一行即可：
+
+```bash
+dsh plugin --profile web add github:NPC-Q/dsh-balance-hours
+```
+
 ### 方式一：插件页直接装（推荐，约 30 秒）
 
 1. 打开 DSH 左侧「插件」页
@@ -171,6 +177,7 @@ dsh-balance-hours/
 │   ├── zh.json           # 插件页显示的名称与简介（中文）
 │   └── en.json
 ├── icon.svg              # 插件页图标
+├── market/index.json     # 自定义市场索引（Discover 可直接添加）
 ├── docs/
 │   ├── demo.gif          # 功能演示动图
 │   ├── preview.svg       # 卡片示意（1:1）
@@ -187,6 +194,28 @@ dsh-balance-hours/
 - `locale/*.json` 里的 `meta.title` / `meta.description` 是插件页显示的名称和简介，改这里不会影响卡片本身。
 - 样式全部使用 DSH 主题 token（`--dsw-alias-*`），深浅主题自动适配。
 
+## 插件市场
+
+### 社区市场（DSH Plugin Hub）
+
+本项目已提交到 [DSH Plugin](https://dsh-plugin.org/) 社区插件市场，可在站内搜索 `dsh-balance-hours`。
+
+### 自定义市场索引（Discover）
+
+仓库自带一份市场索引文件，把它加进 DSH 的「插件 → 发现 → 管理索引源」即可直接浏览安装：
+
+```
+https://raw.githubusercontent.com/NPC-Q/dsh-balance-hours/main/market/index.json
+```
+
+索引遵循 DSH 的 `format: 1` 规范（见 `market/index.json`）。每发一个版本，往 `versions` 里加一条 commit 固定的记录即可。
+
 ## License
 
 [MIT](LICENSE) © 2026 NPC-Q
+
+---
+
+## 收录声明
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
