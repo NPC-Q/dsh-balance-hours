@@ -62,9 +62,7 @@
             "url": "https://github.com/NPC-Q/dsh-balance-hours",
             "commit": "f2b17a8d8e4bfd5de20e65f1274906d0262e3606"
           },
-          "engines": {
-            "dsh": ">=0.2.1-0 <0.3.0-0"
-          }
+          "engines": {}
         }
       ]
     }
