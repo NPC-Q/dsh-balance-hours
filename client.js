@@ -536,34 +536,32 @@ window.__ModuleLoader__.load({
                 },
               },
               h(
-                'div',
+                'svg',
                 {
+                  key: 'disc',
+                  width: 14,
+                  height: 14,
+                  viewBox: '0 0 14 14',
+                  'aria-hidden': true,
                   style: {
+                    display: 'block',
                     flex: 'none',
-                    width: '12px',
-                    height: '12px',
-                    boxSizing: 'border-box',
-                    borderRadius: '50%',
-                    background: isPeakNow ? settings.nowPeakColor : settings.nowIdleColor,
-                    // A light halo keeps the disc crisp against both grey segments and the card.
-                    boxShadow: '0 0 0 1.5px rgba(255, 255, 255, 0.92)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    overflow: 'visible',
                     transform: hover !== null && hover.id === 'now' ? 'scale(1.2)' : 'scale(1)',
                     transition: 'transform 110ms ease',
                   },
                 },
-                h('div', {
-                  style: {
-                    flex: 'none',
-                    width: '4px',
-                    height: '4px',
-                    borderRadius: '50%',
-                    background: '#ffffff',
-                    pointerEvents: 'none',
-                  },
+                // SVG geometry instead of a CSS-rounded box: a real circle at every DPI and
+                // zoom, so it never renders as a squircle.
+                h('circle', {
+                  cx: 7,
+                  cy: 7,
+                  r: 6,
+                  fill: isPeakNow ? settings.nowPeakColor : settings.nowIdleColor,
+                  stroke: 'rgba(255, 255, 255, 0.92)',
+                  strokeWidth: 1.5,
                 }),
+                h('circle', { cx: 7, cy: 7, r: 2, fill: '#ffffff' }),
               ),
             ),
           )

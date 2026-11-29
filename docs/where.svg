@@ -31,12 +31,17 @@
     <!-- 卡片 -->
     <rect x="36" y="430" width="212" height="54" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
     <text x="142" y="450" font-size="11" text-anchor="middle"><tspan fill="#6b7280">余额：</tspan><tspan font-weight="600" fill="#111827">123.45 元</tspan></text>
+    <g transform="translate(228 439) scale(0.75)" fill="none" stroke="#9ca3af" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M6.15 3.62L6.61 1.80L9.39 1.80L9.85 3.62L10.86 4.21L12.67 3.70L14.06 6.10L12.71 7.41L12.71 8.59L14.06 9.90L12.67 12.30L10.86 11.79L9.85 12.38L9.39 14.20L6.61 14.20L6.15 12.38L5.14 11.79L3.33 12.30L1.94 9.90L3.29 8.59L3.29 7.41L1.94 6.10L3.33 3.70L5.14 4.21Z"/>
+      <circle cx="8" cy="8" r="1.6"/>
+    </g>
     <rect x="44" y="462" width="72" height="6" rx="1" fill="#111827" opacity="0.2"/>
     <rect x="116" y="462" width="24" height="6" rx="1" fill="#111827" opacity="0.38"/>
     <rect x="140" y="462" width="16" height="6" rx="1" fill="#111827" opacity="0.2"/>
     <rect x="156" y="462" width="32" height="6" rx="1" fill="#111827" opacity="0.38"/>
     <rect x="188" y="462" width="48" height="6" rx="1" fill="#111827" opacity="0.2"/>
-    <circle cx="196" cy="465" r="4" fill="#86d98c" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="196" cy="465" r="5" fill="#86d98c" stroke="#ffffff" stroke-width="1.4"/>
+    <circle cx="196" cy="465" r="1.6" fill="#ffffff"/>
 
     <!-- 设置入口 -->
     <rect x="36" y="492" width="212" height="26" rx="6" fill="#e2e8f0"/>
