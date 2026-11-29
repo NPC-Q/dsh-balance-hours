@@ -4,6 +4,8 @@
 
 > 纯前端插件，不调用模型。**不消耗 token，也不产生任何费用。**
 
+> **一键安装**：DSH →「插件」→「添加插件」→ 粘贴 `https://github.com/NPC-Q/dsh-balance-hours` → 安装。详见[安装](#安装)。
+
 ![功能演示](docs/demo.gif)
 
 <sub>动画：圆环随时间移动，进入 / 离开高峰时自动在浅绿与浅橙红之间切换。</sub>
@@ -53,25 +55,47 @@
 
 ## 安装
 
-DSH 的插件以「bundle」形式装在 profile 里。这个仓库本身就是一个可安装的 bundle。
+DSH 的「插件 → 添加插件」接受**包名、GitHub 仓库地址或本地目录**，所以不需要手动放文件、也不用敲命令。
 
-1. 把仓库放到任意目录，例如：
+### 方式一：插件页直接装（推荐，约 30 秒）
 
-   ```bash
-   git clone https://github.com/NPC-Q/dsh-balance-hours.git
-   ```
-
-2. 在 DSH 里让 agent 用 `plugin_manager` 安装这个**目录**（注意是绝对路径）：
+1. 打开 DSH 左侧「插件」页
+2. 点「添加插件」
+3. 在输入框里粘贴仓库地址：
 
    ```
-   plugin_manager install_bundle，target = <仓库目录的绝对路径>
+   https://github.com/NPC-Q/dsh-balance-hours
    ```
 
-   等价于把该包加入 profile 的依赖和 `dsh.profile.bundles`。
+4. 点安装，等它跑完；按提示刷新页面（个别情况需要重启 DSH）
 
-3. 如果安装结果提示 `restart-required`，重启一次 DSH；本地目录安装通常直接 `applied`，刷新页面即可。
+> 也接受 `github:NPC-Q/dsh-balance-hours` 这种简写。
 
-> 安装前请确认没有装过同名的旧版本，否则侧边栏会出现两张卡片。
+### 方式二：让 agent 装
+
+对 DSH 的 agent 说：
+
+```
+plugin_manager install_bundle，target = https://github.com/NPC-Q/dsh-balance-hours
+```
+
+### 方式三：离线 tarball
+
+在 [Releases](https://github.com/NPC-Q/dsh-balance-hours/releases) 下载 `dsh-balance-hours-<版本>.tgz`，然后在「添加插件」里填入这个文件的**绝对路径**。
+
+### 开发者：本地目录
+
+```bash
+git clone https://github.com/NPC-Q/dsh-balance-hours.git
+```
+
+然后用「添加插件」选这个目录（或 `plugin_manager install_bundle，target = <绝对路径>`）。改完 `client.js` 刷新页面即可生效。
+
+### 更新与卸载
+
+- **更新**：DSH 要求先卸载再装（同名包不允许直接覆盖）；卸载后重复上面的安装步骤即可。
+- **卸载**：「插件」页找到本插件 → 卸载。
+- 安装前请确认没有装过同名的旧版本，否则侧边栏会出现两张卡片。
 
 ## 使用
 
