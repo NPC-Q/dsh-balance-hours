@@ -1,0 +1,51 @@
+{
+  "name": "dsh-balance-hours",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sidebar card for DeepSeek Harness: account balance plus a 24-hour bar of today's peak and idle pricing periods, with in-place customization.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "balance",
+    "pricing"
+  ],
+  "author": "NPC-Q",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NPC-Q/dsh-balance-hours.git"
+  },
+  "homepage": "https://github.com/NPC-Q/dsh-balance-hours#readme",
+  "bugs": {
+    "url": "https://github.com/NPC-Q/dsh-balance-hours/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

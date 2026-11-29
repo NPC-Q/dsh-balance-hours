@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Balance & Pricing Hours",
+    "description": "Keeps the DeepSeek account balance in the sidebar foot, with a timeline of today's peak and idle pricing periods in Beijing time and a marker for the current minute."
+  }
+}
