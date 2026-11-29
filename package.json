@@ -1,10 +1,8 @@
 {
   "name": "dsh-balance-hours",
-  "version": "1.0.6",
+  "version": "1.0.5",
+  "private": true,
   "type": "module",
-  "publishConfig": {
-    "access": "public"
-  },
   "description": "Sidebar card for DeepSeek Harness: account balance plus a 24-hour bar of today's peak and idle pricing periods, with in-place customization.",
   "keywords": [
     "dsh",

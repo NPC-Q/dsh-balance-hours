@@ -1,10 +1,5 @@
 # Changelog
 
-## 1.0.6 — 2026-11-29
-
-- 发布到 npm，可用 `dsh plugin --profile web add dsh-balance-hours` 一行安装，并进入 DSH 内置插件中心
-- 包名 `dsh-balance-hours`，MIT，公开包
-
 ## 1.0.5 — 2026-11-29
 
 - 安装方式改为「插件 → 添加插件 → 粘贴仓库地址」一步完成，不再要求手动放目录
