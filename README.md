@@ -12,7 +12,7 @@
 
 ## 它在哪里
 
-![在客户端中的位置](docs/where.svg)
+![在客户端中的位置](docs/where.png)
 
 卡片固定在**左侧栏最底部、「设置」入口的正上方**，切换会话、滚动对话都不影响。侧边栏收窄成图标栏时，只保留金额与时间条。
 
@@ -147,9 +147,14 @@ dsh-balance-hours/
 │   ├── zh.json           # 插件页显示的名称与简介（中文）
 │   └── en.json
 ├── icon.svg              # 插件页图标
-└── docs/
-    ├── preview.svg       # 卡片示意
-    └── customize.svg     # 自定义面板示意
+├── docs/
+│   ├── demo.gif          # 功能演示动图
+│   ├── preview.svg       # 卡片示意（1:1）
+│   ├── where.png         # 客户端整窗位置示意
+│   └── customize.svg     # 自定义面板示意
+└── tools/
+    ├── make-demo.py      # 生成 docs/demo.gif
+    └── make-where.py     # 生成 docs/where.png
 ```
 
 ## 开发提示

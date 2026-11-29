@@ -8,6 +8,7 @@ Run with the bundled runtime:
 """
 
 from PIL import Image, ImageDraw, ImageFont
+import math
 
 S = 1.4
 
@@ -72,13 +73,21 @@ def clock(minute):
     return f"{minute // 60:02d}:{minute % 60:02d}"
 
 
-def draw_sliders(draw, cx, cy):
-    """Settings glyph: three rails with knobs (reads better than a tiny cog)."""
-    grey = (156, 163, 175)
-    for index, knob in enumerate((-5, 2, -2)):
-        y = cy + (index - 1) * 4
-        draw.line((cx - 6, y, cx + 6, y), fill=grey, width=1)
-        draw.ellipse((cx + knob - 1.6, y - 1.6, cx + knob + 1.6, y + 1.6), fill=(255, 255, 255), outline=grey, width=1)
+def draw_gear(draw, cx, cy, outer=9.0, teeth=6):
+    """Six-tooth cog outline, matching the icon the client renders."""
+    root = outer * 0.75
+    step = math.tau / teeth
+    half = 0.4
+    points = []
+    for index in range(teeth):
+        angle = index * step - math.pi / 2
+        for radius, offset in ((root, -half), (outer, -half * 0.55), (outer, half * 0.55), (root, half)):
+            a = angle + offset
+            points.append((cx + radius * math.cos(a), cy + radius * math.sin(a)))
+    grey = (120, 128, 140)
+    draw.line(points + [points[0]], fill=grey, width=2, joint="curve")
+    hub = outer * 0.27
+    draw.ellipse((cx - hub, cy - hub, cx + hub, cy + hub), outline=grey, width=2)
 
 
 def draw_frame(minute):
@@ -103,7 +112,7 @@ def draw_frame(minute):
     draw.text((start_x, TEXT_BASE), label, font=f_body, fill=MUTED, anchor="ls")
     draw.text((start_x + f_body.getlength(label), TEXT_BASE), amount, font=f_body_b, fill=INK, anchor="ls")
 
-    draw_sliders(draw, CARD_X + CARD_W - 14, CARD_Y + round(13 * S))
+    draw_gear(draw, CARD_X + CARD_W - 15, CARD_Y + round(13 * S))
 
     for start, end, color in segments():
         draw.rounded_rectangle((x_of(start), BAR_Y, x_of(end), BAR_Y + BAR_H), radius=2, fill=color)
